@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: agentpulse-ai-network
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: AGENTPULSE_DB_PATH
+        value: /tmp/agentpulse.db
+      - key: DEFAULT_RELEVANCE_THRESHOLD
+        value: "0.42"
